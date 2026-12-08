@@ -508,20 +508,6 @@ a.kennzahl:hover .kennzahl__pfeil { transform: translate(3px, -3px); }
 .intro__strich { flex: 1; height: 1px; background: rgba(252, 251, 247, .35); transform-origin: left; }
 .intro__zahl { font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
 
-/* ---------- Eigener Mauszeiger ---------- */
-.zeiger-punkt, .zeiger-ring { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; border-radius: 50%; visibility: hidden; opacity: 0; }
-.zeiger-punkt { width: 6px; height: 6px; background: #fff; mix-blend-mode: difference; transition: width .3s var(--ease-ruhig), height .3s var(--ease-ruhig); }
-.zeiger-punkt.ist-weg { width: 0; height: 0; }
-.zeiger-ring { width: 38px; height: 38px; border: 1.5px solid #fff; mix-blend-mode: difference; display: grid; place-items: center;
-  transition: width .45s var(--ease-ruhig), height .45s var(--ease-ruhig), background-color .35s var(--ease-ruhig), border-color .35s; }
-.zeiger-ring.ist-link { width: 64px; height: 64px; background: #fff; }
-.zeiger-ring.ist-label { width: 92px; height: 92px; background: var(--hahnenfuss); border-color: transparent; mix-blend-mode: normal; }
-.zeiger-label { font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #1e2823; opacity: 0; transform: scale(.6); transition: opacity .3s, transform .45s var(--ease-ruhig); }
-.zeiger-ring.ist-label .zeiger-label { opacity: 1; transform: scale(1); }
-html.mit-zeiger, html.mit-zeiger * { cursor: none !important; }
-html.mit-zeiger input:not([type=checkbox]), html.mit-zeiger textarea { cursor: text !important; }
-html.mit-zeiger select { cursor: pointer !important; }
-
 /* ---------- Buttons: rollender Text, springender Pfeil, Welle ---------- */
 .btn > span:not(.btn__welle) { position: relative; z-index: 1; }
 .btn__rolle { display: inline-grid; overflow: hidden; }

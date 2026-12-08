@@ -4,7 +4,7 @@ import { pfad } from "@/lib/pfad";
 
 export function BereichKarte({ b }: { b: Bereich }) {
   return (
-    <Link href={`/bereiche/${b.slug}/`} className="bkarte" data-tilt="" data-zeiger="Öffnen">
+    <Link href={`/bereiche/${b.slug}/`} className="bkarte" data-tilt="">
       <div className="bkarte__bild"><img src={pfad(b.bild)} alt={b.bildAlt} loading="lazy" /></div>
       <div className="bkarte__text">
         <span className="bkarte__nr" aria-hidden="true">{b.nummer}</span>

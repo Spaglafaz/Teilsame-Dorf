@@ -52,7 +52,6 @@ Alle GSAP-Plugins (ScrollTrigger, ScrollSmoother, SplitText, DrawSVG, Flip, Cust
 - `src/components/Intro.tsx` – Intro beim ersten Besuch pro Sitzung (Höhenlinien, Wortmarke, Zähler).
 - `src/components/Vorhang.tsx` – Seitenwechsel: tannengrüner Vorhang mit dem Namen der Zielseite.
 - `src/components/Buehne.tsx` – weiches Scrollen (nur mit Maus/Trackpad) und Lesefortschritt oben.
-- `src/components/Zeiger.tsx` – eigener Mauszeiger (Ring wird über Links zur Linse, über Karten «Öffnen»).
 - `src/components/Mikro.tsx` – Karten neigen sich mit Lichtfleck (`data-tilt`), magnetische Buttons (`data-magnet`),
   Ornamente mit Tiefe (`data-maus`), Klick-Welle auf Buttons.
 
@@ -68,4 +67,4 @@ Alle GSAP-Plugins (ScrollTrigger, ScrollSmoother, SplitText, DrawSVG, Flip, Cust
 - Buttons: rollender Text, durchschiessender Pfeil (CSS in `globals.css`, Abschnitt «Bewegung & Mikroanimationen»).
 
 Wer im Betriebssystem «Bewegung reduzieren» eingestellt hat, sieht alle Inhalte sofort ohne Animation,
-ohne Intro und ohne Vorhang. Auf Touch-Geräten bleibt das Scrollen nativ und der eigene Zeiger aus.
+ohne Intro und ohne Vorhang. Auf Touch-Geräten bleibt das Scrollen nativ.

@@ -105,7 +105,7 @@ export default function Startseite() {
           <AbschnittKopf ueberzeile="Projekte" titel="Was wir anpacken" />
           <div className="raster raster--3" data-stagger="">
             {projekte.map((p, i) => (
-              <Link key={i} href="/projekte/" className="bkarte" data-tilt="" data-zeiger="Ansehen">
+              <Link key={i} href="/projekte/" className="bkarte" data-tilt="">
                 <div className="bkarte__bild"><img src={pfad(p.bild)} alt={p.bildAlt} loading="lazy" /></div>
                 <div className="bkarte__text">
                   <span className="bkarte__nr" aria-hidden="true">{i + 1}</span>

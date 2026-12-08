@@ -5,8 +5,8 @@
  * «feedback-modus» auf <html> gesetzt. Erst dann wird der Huddlekit-Lader eingebunden – als letztes
  * Element vor </body>. Normale Besucher laden nichts von Huddlekit.
  *
- * Im Feedback-Modus sind weiches Scrollen, eigener Mauszeiger und Intro aus,
- * damit Elemente sauber markiert werden können (Buehne.tsx, Zeiger.tsx).
+ * Im Feedback-Modus sind weiches Scrollen, Intro und Vorhang-Seitenwechsel aus,
+ * damit Elemente sauber markiert werden können (Buehne.tsx, Vorhang.tsx).
  */
 const HUDDLEKIT_SRC = "https://app.huddlekit.com/sdk/huddlekit.js";
 const HUDDLEKIT_KEY = "pk_live_k9Z5SV-YuN3j3iJiOwjM";

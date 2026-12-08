@@ -15,7 +15,7 @@ import { bereit, nachIntro } from "@/lib/buehne";
  *  data-draw              SVG-Pfade zeichnen, wenn sichtbar
  *  data-zeitleiste        Linie wächst mit dem Scrollen, Punkte leuchten auf
  *
- * Hover-Effekte (Neigen, Magnet, Welle, Zeiger) laufen global in Mikro.tsx / Zeiger.tsx.
+ * Hover-Effekte (Neigen, Magnet, Welle) laufen global in Mikro.tsx.
  * Die Animationen starten erst, wenn Intro und Seitenwechsel-Vorhang weg sind.
  */
 export default function Animationen({

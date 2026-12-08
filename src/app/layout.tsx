@@ -8,7 +8,6 @@ import Animationen from "@/components/Animationen";
 import Buehne from "@/components/Buehne";
 import Intro from "@/components/Intro";
 import Vorhang from "@/components/Vorhang";
-import Zeiger from "@/components/Zeiger";
 import Mikro from "@/components/Mikro";
 import Feedback, { FEEDBACK_ERKENNEN } from "@/components/Feedback";
 import { stammdaten } from "@/inhalte/daten";
@@ -75,7 +74,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Buehne>
         <NachOben />
         <Vorhang />
-        <Zeiger />
         <Mikro />
         <Feedback />
       </body>

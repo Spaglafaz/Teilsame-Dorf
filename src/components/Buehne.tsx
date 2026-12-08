@@ -8,7 +8,7 @@ import { istFeedbackModus } from "./Feedback";
 /**
  * Bühne: weiches Scrollen (ScrollSmoother, nur mit Maus/Trackpad – Touch bleibt nativ)
  * und der feine Lesefortschritt am oberen Rand.
- * Feste Elemente (Kopf, Menü, Nach-oben, Zeiger, Vorhang) liegen ausserhalb.
+ * Feste Elemente (Kopf, Menü, Nach-oben, Vorhang) liegen ausserhalb.
  */
 export default function Buehne({ children }: { children: React.ReactNode }) {
   const balken = useRef<HTMLDivElement>(null);
