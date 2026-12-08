@@ -1,6 +1,6 @@
-# Vorschau auf GitHub Pages: https://spaglafaz.github.io/Teilsame-Dorf/
+# GitHub Pages mit eigener Domain: https://www.teilsame-lungern-dorf.ch/
 # Baut bei jedem Push auf «main» die statische Seite und veröffentlicht sie.
-# Hinweis: GitHub Pages kann kein PHP – die Formulare senden in dieser Vorschau nicht.
+# Hinweis: GitHub Pages kann kein PHP – die Formulare senden hier nicht.
 name: GitHub Pages
 
 on:
@@ -27,9 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Eigene Domain: Seite liegt direkt auf der Hauptadresse, kein Unterordner (NEXT_PUBLIC_BASIS bleibt leer)
       - run: npm run build
-        env:
-          NEXT_PUBLIC_BASIS: /Teilsame-Dorf
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
