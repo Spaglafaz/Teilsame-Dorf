@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "shotline-teilsame": {
+    "shotline-dorf": {
       "type": "http",
       "url": "https://tryshotline.com/api/mcp"
     }
