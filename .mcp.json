@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "huddlekit": {
+    "shotline-teilsame": {
       "type": "http",
-      "url": "https://mcp.huddlekit.com/mcp"
+      "url": "https://tryshotline.com/api/mcp"
     }
   }
 }
