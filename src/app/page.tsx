@@ -36,10 +36,11 @@ export default function Startseite() {
               Die Teilsame übernimmt im Interesse der Allgemeinheit auf ihrem Grundeigentum folgende Aufgaben:
             </p>
             <ul className="aufgaben" data-stagger="">
+              <li><Haken /><span>Verwaltung des Teilengutes</span></li>
               <li><Haken /><span>Pflege und Bewirtschaftung des Waldes durch die Forst Lungern AG, an der die Teilsame mit 50&nbsp;% beteiligt ist</span></li>
               <li><Haken /><span>Unterhalt und Erneuerung der Alp- und Güterstrassen</span></li>
               <li><Haken /><span>Zurverfügungstellung der Alpen an Landwirte gemäss Güterrecht</span></li>
-              <li><Haken /><span>Verwaltung der Gärten sowie der Bergheu- und Streueparzellen</span></li>
+              <li><Haken /><span>Verwaltung der Gärten, des Wies- und Industrielandes</span></li>
             </ul>
             <p data-reveal="">Der Einung ist das Grundgesetz der Teilsame.</p>
             <div className="knopfreihe" data-reveal="">

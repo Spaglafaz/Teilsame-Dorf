@@ -35,7 +35,7 @@ export default function Termine() {
           {termine.slice(0, 3).map((t) => (
             <li key={t.datum + t.anlass}>
               <strong>{t.datum}</strong>
-              <span><strong>{t.anlass}</strong>{(t.zeit || t.ort) && <><br />{[t.zeit, t.ort].filter(Boolean).join(" · ")}</>}</span>
+              <span><strong>{t.anlass}</strong>{t.thema && <><br />Thema: {t.thema}</>}{(t.zeit || t.ort) && <><br />{[t.zeit, t.ort].filter(Boolean).join(" · ")}</>}</span>
             </li>
           ))}
         </ul>

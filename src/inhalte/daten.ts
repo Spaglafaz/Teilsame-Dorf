@@ -17,8 +17,8 @@ export const stammdaten = {
 };
 
 /** Nur bestätigte Termine eintragen. Leere Liste ⇒ «Zurzeit sind keine Termine angekündigt.» */
-export const termine: { datum: string; anlass: string; zeit?: string; ort?: string }[] = [
-  // OFFEN: nächste Einungsgemeinde, z. B. { datum: "TT.MM.2027", anlass: "Einungsgemeinde", zeit: "19.00 Uhr", ort: "…" }
+export const termine: { datum: string; anlass: string; thema?: string; zeit?: string; ort?: string }[] = [
+  { datum: "20.02.2027", anlass: "Ausserordentliche Einungsgemeinde", thema: "Neue Alpenverordnung", zeit: "09.00 Uhr", ort: "Brünig Indoor Cava" },
 ];
 
 /** Kennzahlen: nur gesicherte Werte. Ohne Wert wird die Kachel nicht angezeigt. */
@@ -57,7 +57,7 @@ export const bereiche: Bereich[] = [
     aufgaben: ["Alpvergabe und Bestossung", "Unterhalt der Alpen", "Alp- und Güterstrassen"],
     bild: "/bilder/alpweide.jpg",
     bildAlt: "Alpweide mit Stall und Fahrweg, im Hintergrund bewaldete Kuppen",
-    kontakt: { funktion: "Einigerpräsident", email: "info@teilsame-lungern-dorf.ch" }, // OFFEN: Name (Amtsdauer 2024/2025 abgelaufen), eigene Funktionsadresse?
+    kontakt: { funktion: "Einigerpräsident", name: "Josef Imfeld-Ettlin", email: "info@teilsame-lungern-dorf.ch" }, // OFFEN: eigene Funktionsadresse?
     dokumente: ["Wurf- und Alpverordnung"],
   },
   {
@@ -67,11 +67,12 @@ export const bereiche: Bereich[] = [
     kurz: "Verwaltet die Gartenflächen sowie die Bergheu- und Streueparzellen.",
     text: [
       "Der Gartenverwalter der Teilsame Lungern-Dorf ist für die Verwaltung und Organisation der Gartenflächen sowie der Bergheu- und Streueparzellen zuständig.",
+      "Er ist verantwortlich für die Erhaltung und Verwaltung des Gartenlandes. Das Gartenland umfasst die Pflanzgärten, das Wiesland, das Industrie- und Gewerbeland, das Land in der Zone für Sport- und Freizeitanlagen sowie das Bauland.",
       "Er koordiniert die Verpachtung, überwacht die Nutzung und sorgt für eine nachhaltige Bewirtschaftung im Sinne der Gemeinschaft.",
     ],
     bild: "/bilder/alphang.jpg",
     bildAlt: "Steiler Alphang mit Viehgangeln und Waldrand",
-    kontakt: { funktion: "Gartenverwalter", email: "gartenverwalter@teilsame-lungern-dorf.ch" }, // OFFEN: Name (Amtsdauer 2024/2025 abgelaufen)
+    kontakt: { funktion: "Gartenverwalter", name: "Christof Gasser", email: "gartenverwalter@teilsame-lungern-dorf.ch" },
     dokumente: ["Kulturland- und Gartenverordnung", "Gartenparzellenplan"],
   },
   {
@@ -85,7 +86,7 @@ export const bereiche: Bereich[] = [
     ],
     bild: "/bilder/dorf-see-luftbild.jpg",
     bildAlt: "Luftbild von Lungern-Dorf mit Kirche und Lungernsee",
-    kontakt: { funktion: "Buchführungsstelle", name: "Serafina Ming-Gasser", email: "info@teilsame-lungern-dorf.ch" },
+    kontakt: { funktion: "Buchführungsstelle", name: "Silvia Nägeli-Halter", email: "buchhaltung@forst-lungern.ch" },
     dokumente: ["Jahresrechnung", "Budget"],
   },
   {
@@ -132,11 +133,11 @@ export const teilenrat: Person[] = [
 /** Kommissionen & Verwaltung (Stand Personalliste 27.03.2024). Keine Privatadressen publizieren. */
 export const verwaltung: { amt: string; personen: string[]; email?: string; hinweis?: string }[] = [
   { amt: "Aktuar/Archivar (Schreiber)", personen: ["Willi Imfeld-Thalmann"], email: "aktuar@teilsame-lungern-dorf.ch" },
-  { amt: "Buchführungsstelle", personen: ["Serafina Ming-Gasser"] },
+  { amt: "Buchführungsstelle", personen: ["Silvia Nägeli-Halter"] },
   { amt: "Rechnungsprüfungskommission", personen: ["Beat Gasser-Buchli", "Jasmin Vogler", "Cornelia Weissmüller-Caluori"] },
-  { amt: "Einigerpräsident (Leitung Alpkommission)", personen: [], hinweis: "Besetzung wird bestätigt" },
-  { amt: "Gartenverwalter", personen: [], email: "gartenverwalter@teilsame-lungern-dorf.ch", hinweis: "Besetzung wird bestätigt" },
-  { amt: "Alpkommission", personen: [], hinweis: "Mitglieder werden bestätigt" },
+  { amt: "Einigerpräsident (Leitung Alpkommission)", personen: ["Josef Imfeld-Ettlin"] },
+  { amt: "Gartenverwalter", personen: ["Christof Gasser"], email: "gartenverwalter@teilsame-lungern-dorf.ch" },
+  { amt: "Alpkommission", personen: ["Josef Imfeld-Ettlin", "Martin Vogler-Imfeld", "Hansueli Ming-Durrer", "Franz Gasser"] },
 ];
 
 /** OFFEN: Liste muss zusammengetragen werden. */
@@ -146,8 +147,16 @@ export const altpraesidenten: { von: string; bis: string; name: string }[] = [
 
 export const newsKategorien = ["Teilenrat", "Alpkommission", "Garten", "Forst Lungern AG", "Projekte", "Einungsgemeinde"] as const;
 
-/** OFFEN: noch keine Beiträge. Format: { datum: "12. Oktober 2026", iso: "2026-10-12", kategorie, titel, bild, text } */
-export const news: { datum: string; iso: string; kategorie: (typeof newsKategorien)[number]; titel: string; bild?: string; text: string }[] = [];
+/** Neueste Beiträge zuerst. Format: { datum: "12. Oktober 2026", iso: "2026-10-12", kategorie, titel, bild, text } */
+export const news: { datum: string; iso: string; kategorie: (typeof newsKategorien)[number]; titel: string; bild?: string; text: string }[] = [
+  {
+    datum: "23. Dezember 2026",
+    iso: "2026-12-23",
+    kategorie: "Garten",
+    titel: "Pflanzgarten beim Ifang zu verpachten",
+    text: "Die Teilsame Lungern-Dorf verpachtet einen Pflanzgarten beim Ifang. Interessierte melden sich beim Gartenverwalter.",
+  },
+];
 
 /** OFFEN: Projekttitel, Beschriebe und Status durch den Teilenrat. Bilder aus dem Ordner. */
 export const projekte: { titel: string; status: string; bild: string; bildAlt: string; text?: string }[] = [
