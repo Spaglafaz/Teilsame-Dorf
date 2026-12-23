@@ -41,9 +41,6 @@ export const viewport: Viewport = {
   ],
 };
 
-// Entwurfsband: vor der Aufschaltung mit NEXT_PUBLIC_ENTWURF=false bauen.
-const ENTWURF = process.env.NEXT_PUBLIC_ENTWURF !== "false";
-
 // Läuft vor dem ersten Bild: JS-Klasse, Intro nur einmal pro Sitzung, Maus-Erkennung
 const VORAB = `(function(){var d=document.documentElement;d.classList.add('js');
 try{if(sessionStorage.getItem('tl-intro'))d.classList.add('intro-gesehen');else d.classList.add('intro-laeuft')}catch(e){d.classList.add('intro-gesehen')}
@@ -51,17 +48,11 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches)d.classList.add('mit
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de-CH" className={`${sans.variable} ${serif.variable}${ENTWURF ? " mit-entwurf" : ""}`} suppressHydrationWarning>
+    <html lang="de-CH" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: VORAB }} />
         <Intro />
         <a className="springe-zum-inhalt" href="#inhalt">Zum Inhalt springen</a>
-        {ENTWURF && (
-          <div className="entwurf-band" role="note">
-            <span className="entwurf-band__lang">Entwurf – Inhalte und Personendaten werden vom Teilenrat noch geprüft.</span>
-            <span className="entwurf-band__kurz">Entwurf – Inhalte in Prüfung</span>
-          </div>
-        )}
         <Kopf />
         <Buehne>
           <main id="inhalt">{children}</main>

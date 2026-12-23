@@ -10,13 +10,6 @@ npm run dev        # http://localhost:3000
 npm run build      # erzeugt den Ordner «out/» (statische Website)
 ```
 
-Für die Aufschaltung ohne Entwurfsband:
-
-```bash
-# Windows PowerShell
-$env:NEXT_PUBLIC_ENTWURF="false"; npm run build
-```
-
 ## Veröffentlichen (z. B. hosttech / Plesk)
 
 1. `npm run build` ausführen.

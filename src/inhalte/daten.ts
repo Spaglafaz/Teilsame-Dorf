@@ -103,7 +103,7 @@ export const bereiche: Bereich[] = [
     bildAlt: "Bagger räumt Felsbrocken auf einem schmalen Weg",
     kontakt: { funktion: "Forst Lungern AG", email: "info@forst-lungern.ch" }, // OFFEN: bei der AG bestätigen
     dokumente: [],
-    extern: { text: "Zur Forst Lungern AG" }, // OFFEN: Website-Adresse der AG
+    extern: { text: "Zur Forst Lungern AG", href: "https://www.forst-lungern.ch/" },
   },
 ];
 

@@ -174,14 +174,9 @@ a { color: inherit; }
 .chip { display: inline-block; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .06em; padding: 2px var(--space-2); border-radius: var(--radius-sm); border: 1px solid currentColor; color: var(--holz); }
 
 /* ---------- Kopfzeile ---------- */
-.entwurf-band { background: var(--hahnenfuss); color: #1e2823; font-size: 15px; line-height: 22px; height: 34px; text-align: center; padding: 6px var(--space-4); position: relative; z-index: 60; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.entwurf-band__lang { display: inline; } .entwurf-band__kurz { display: none; }
-@media (max-width: 640px) { .entwurf-band__lang { display: none; } .entwurf-band__kurz { display: inline; } }
 .kopf { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--kopf-hoehe); color: var(--tinte); transition: background-color .4s var(--ease-ruhig), box-shadow .4s var(--ease-ruhig), height .4s var(--ease-ruhig), color .4s; }
 .kopf.ist-ueber-foto { color: var(--weiss); }
 .kopf.ist-gescrollt { background: color-mix(in srgb, var(--grund) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--linie); color: var(--tinte); height: 68px; }
-.mit-entwurf .kopf { top: 34px; }
-.mit-entwurf .kopf.ist-gescrollt { top: 0; }
 .kopf__innen { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
 .wortmarke { display: inline-flex; flex-direction: column; text-decoration: none; color: inherit; line-height: 1; }
 .wortmarke__klein { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; opacity: .85; }
@@ -484,7 +479,6 @@ a.kennzahl:hover .kennzahl__pfeil { transform: translate(3px, -3px); }
   .teaser { background: #1c2721; }
   .fuss { border-top: 1px solid #26322b; }
 }
-.mit-entwurf .mobil-menue { padding-top: calc(var(--kopf-hoehe) + 34px + var(--space-4)); }
 
 /* =====================================================================
    Bewegung & Mikroanimationen (GSAP + CSS)
