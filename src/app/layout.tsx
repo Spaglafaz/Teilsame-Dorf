@@ -9,7 +9,7 @@ import Buehne from "@/components/Buehne";
 import Intro from "@/components/Intro";
 import Vorhang from "@/components/Vorhang";
 import Mikro from "@/components/Mikro";
-import { stammdaten } from "@/inhalte/daten";
+import { hinweisband, stammdaten } from "@/inhalte/daten";
 
 // Schriften lokal eingebunden (SIL Open Font License) – keine Anfragen an Google
 const sans = localFont({
@@ -48,7 +48,7 @@ if(matchMedia('(hover: hover) and (pointer: fine)').matches)d.classList.add('mit
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de-CH" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="de-CH" className={`${sans.variable} ${serif.variable}${hinweisband ? " mit-band" : ""}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: VORAB }} />
         <Intro />

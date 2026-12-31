@@ -32,9 +32,11 @@ Bei jedem Push auf `main` baut GitHub die Seite automatisch und veröffentlicht 
 
 Alle Texte, Personen, Termine, Kennzahlen, News, Projekte und Dokumente stehen in **`src/inhalte/daten.ts`**. Stellen mit `OFFEN` müssen noch bestätigt werden.
 
+- Laufschrift «Website im Aufbau»: Text `hinweisband` – leer lassen (`""`), dann verschwindet das Band.
 - Termine: Liste `termine` – nur bestätigte Termine eintragen.
 - Kennzahlen: ohne Wert wird die Kachel automatisch ausgeblendet.
 - Dokumente: PDF nach `public/dokumente/` legen und bei `href` eintragen (z. B. `"/dokumente/einung.pdf"`).
+- News mit PDF: beim Beitrag `dokument: { titel, href }` ergänzen.
 - Bilder: `public/bilder/`.
 
 ## Animationen (GSAP)

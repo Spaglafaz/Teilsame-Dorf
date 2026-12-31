@@ -26,6 +26,7 @@ export default function NewsSeite() {
                       <span className="etikett">{n.kategorie}</span> <time className="klein" dateTime={n.iso}>{n.datum}</time>
                       <h3>{n.titel}</h3>
                       <p className="klein">{n.text}</p>
+                      {n.dokument && <p className="news__dokument"><a className="link" href={pfad(n.dokument.href)} target="_blank" rel="noopener" aria-label={`${n.titel}: ${n.dokument.titel}`}>{n.dokument.titel}</a></p>}
                     </div>
                   </article>
                 ))}

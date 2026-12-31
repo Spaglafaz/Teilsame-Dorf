@@ -16,6 +16,9 @@ export const stammdaten = {
   tagline: "Wald, Alpen und Gärten – gemeinsames Grundeigentum der Teiler.",
 };
 
+/** Laufschrift zuoberst im Kopf jeder Seite. Leerer Text ("") ⇒ das Band verschwindet. */
+export const hinweisband: string = "Website im Aufbau – die Inhalte werden laufend ergänzt";
+
 /** Nur bestätigte Termine eintragen. Leere Liste ⇒ «Zurzeit sind keine Termine angekündigt.» */
 export const termine: { datum: string; anlass: string; thema?: string; zeit?: string; ort?: string }[] = [
   { datum: "20.02.2027", anlass: "Ausserordentliche Einungsgemeinde", thema: "Neue Alpenverordnung", zeit: "09.00 Uhr", ort: "Brünig Indoor Cava" },
@@ -58,7 +61,7 @@ export const bereiche: Bereich[] = [
     bild: "/bilder/alpweide.jpg",
     bildAlt: "Alpweide mit Stall und Fahrweg, im Hintergrund bewaldete Kuppen",
     kontakt: { funktion: "Einigerpräsident", name: "Josef Imfeld-Ettlin", email: "info@teilsame-lungern-dorf.ch" }, // OFFEN: eigene Funktionsadresse?
-    dokumente: ["Wurf- und Alpverordnung"],
+    dokumente: ["Alpenverordnung"],
   },
   {
     slug: "gartenverwalter",
@@ -73,7 +76,7 @@ export const bereiche: Bereich[] = [
     bild: "/bilder/alphang.jpg",
     bildAlt: "Steiler Alphang mit Viehgangeln und Waldrand",
     kontakt: { funktion: "Gartenverwalter", name: "Christof Gasser", email: "gartenverwalter@teilsame-lungern-dorf.ch" },
-    dokumente: ["Kulturland- und Gartenverordnung", "Gartenparzellenplan"],
+    dokumente: ["Gartenverordnung", "Gartenparzellenplan"],
   },
   {
     slug: "rechnungswesen",
@@ -147,14 +150,15 @@ export const altpraesidenten: { von: string; bis: string; name: string }[] = [
 
 export const newsKategorien = ["Teilenrat", "Alpkommission", "Garten", "Forst Lungern AG", "Projekte", "Einungsgemeinde"] as const;
 
-/** Neueste Beiträge zuerst. Format: { datum: "12. Oktober 2026", iso: "2026-10-12", kategorie, titel, bild, text } */
-export const news: { datum: string; iso: string; kategorie: (typeof newsKategorien)[number]; titel: string; bild?: string; text: string }[] = [
+/** Neueste Beiträge zuerst. Format: { datum: "12. Oktober 2026", iso: "2026-10-12", kategorie, titel, bild, text, dokument } */
+export const news: { datum: string; iso: string; kategorie: (typeof newsKategorien)[number]; titel: string; bild?: string; text: string; dokument?: { titel: string; href: string } }[] = [
   {
     datum: "23. Dezember 2026",
     iso: "2026-12-23",
     kategorie: "Garten",
     titel: "Pflanzgarten beim Ifang zu verpachten",
     text: "Die Teilsame Lungern-Dorf verpachtet einen Pflanzgarten beim Ifang. Interessierte melden sich beim Gartenverwalter.",
+    dokument: { titel: "Ausschreibung (PDF)", href: "/dokumente/ausschreibung-pflanzgarten-ifang.pdf" },
   },
 ];
 
@@ -169,15 +173,12 @@ export const dokumentKategorien = ["Grundlagen", "Verordnungen", "Einungsgemeind
 
 /** href leer ⇒ «folgt». PDF-Dateien in public/dokumente/ ablegen und hier verlinken. */
 export const dokumente: { titel: string; kategorie: (typeof dokumentKategorien)[number]; beschreibung: string; datum?: string; href?: string }[] = [
-  { titel: "Einung der Teilsame Lungern-Dorf", kategorie: "Grundlagen", beschreibung: "Grundgesetz der Teilsame (aktuelle Fassung)." },
-  { titel: "Waldverordnung", kategorie: "Verordnungen", beschreibung: "Regelt die Nutzung und Pflege des Waldes." },
-  { titel: "Kulturland- und Gartenverordnung", kategorie: "Verordnungen", beschreibung: "Regelt Verpachtung und Nutzung von Kulturland und Gärten." },
-  { titel: "Wurf- und Alpverordnung", kategorie: "Verordnungen", beschreibung: "Regelt die Nutzung der Alpen." },
-  { titel: "Einladung und Traktanden Einungsgemeinde", kategorie: "Einungsgemeinde", beschreibung: "Unterlagen zur nächsten Einungsgemeinde." },
-  { titel: "Korporationsparzellen Teilsamen Obsee und Dorf", kategorie: "Pläne & Parzellen", beschreibung: "Gemeinsamer Parzellenplan der beiden Teilsamen." },
+  { titel: "Einung der Teilsame Lungern-Dorf", kategorie: "Grundlagen", beschreibung: "Grundgesetz der Teilsame (aktuelle Fassung).", datum: "2010", href: "/dokumente/einung-2010.pdf" },
+  { titel: "Waldverordnung", kategorie: "Verordnungen", beschreibung: "Regelt die Nutzung und Pflege des Waldes.", datum: "2004", href: "/dokumente/waldverordnung-2004.pdf" },
+  { titel: "Gartenverordnung", kategorie: "Verordnungen", beschreibung: "Regelt Verpachtung und Nutzung von Kulturland und Gärten.", datum: "2009", href: "/dokumente/gartenverordnung-2009.pdf" },
+  { titel: "Alpenverordnung", kategorie: "Verordnungen", beschreibung: "Regelt die Nutzung der Alpen.", datum: "2014–2023", href: "/dokumente/alpenverordnung-2014-2023.pdf" },
+  { titel: "Korporationsparzellen Teilsamen Obsee und Dorf", kategorie: "Pläne & Parzellen", beschreibung: "Gemeinsamer Parzellenplan der beiden Teilsamen.", datum: "2025", href: "/dokumente/korporationsplan-lungern-2025.pdf" },
   { titel: "Korporationsbuch Obwalden", kategorie: "Korporationen OW", beschreibung: "Übersicht der Korporationen im Kanton Obwalden.", href: "/dokumente/korporationsbuch-obwalden.pdf" },
-  { titel: "Anmeldung Teilenregister (PDF)", kategorie: "Formulare", beschreibung: "Papierversion des Online-Formulars." },
-  { titel: "Pachtgesuch Garten", kategorie: "Formulare", beschreibung: "Gesuch um Pacht einer Gartenparzelle." },
 ];
 
 export const anliegen = [

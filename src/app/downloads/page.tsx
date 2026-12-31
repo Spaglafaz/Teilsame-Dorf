@@ -7,13 +7,16 @@ import { pfad } from "@/lib/pfad";
 
 export const metadata: Metadata = { title: "Downloads" };
 
+// Kategorien ohne Dokument erhalten keinen Filterknopf
+const kategorien = dokumentKategorien.filter((k) => dokumente.some((d) => d.kategorie === k));
+
 export default function DownloadsSeite() {
   return (
     <>
-      <Seitenkopf titel="Downloads" ueberzeile="Dokumente" lead="Einung, Verordnungen, Unterlagen zur Einungsgemeinde, Pläne und Formulare – jederzeit abrufbar." />
+      <Seitenkopf titel="Downloads" ueberzeile="Dokumente" lead="Einung, Verordnungen, Parzellenplan und Korporationsbuch – jederzeit abrufbar." />
       <section className="abschnitt">
         <div className="huelle">
-          <Filterliste kategorien={dokumentKategorien} label="Dokumente nach Kategorie filtern">
+          <Filterliste kategorien={kategorien} label="Dokumente nach Kategorie filtern">
             <ul className="doks" data-stagger="">
               {dokumente.map((d) => (
                 <li key={d.titel} data-kat={d.kategorie}>

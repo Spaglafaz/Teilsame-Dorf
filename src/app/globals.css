@@ -35,7 +35,7 @@
   --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
   --radius-sm: 3px; --radius-md: 6px; --radius-lg: 12px; --radius-rund: 9999px;
   --breite-inhalt: 1120px; --breite-text: 720px; --hoehe-hero: 640px;
-  --kopf-hoehe: 80px;
+  --band-hoehe: 0px; --kopf-hoehe: calc(80px + var(--band-hoehe));
 
   --ease-ruhig: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light dark;
@@ -173,22 +173,44 @@ a { color: inherit; }
 .etikett--holz { color: var(--holz); }
 .chip { display: inline-block; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: .06em; padding: 2px var(--space-2); border-radius: var(--radius-sm); border: 1px solid currentColor; color: var(--holz); }
 
+/* ---------- Hinweisband (Laufschrift zuoberst im Kopf) ---------- */
+.mit-band { --band-hoehe: 34px; }
+.mit-band .lesefortschritt { background: var(--oliv); }
+.hinweisband { position: relative; height: var(--band-hoehe); display: flex; align-items: center; background: #e2b52b; color: #1e2823; font-size: 15px; line-height: 22px; font-weight: 600; }
+.hinweisband__fenster { flex: 1; min-width: 0; overflow: hidden; }
+.hinweisband__lauf { display: flex; width: max-content; animation: band-lauf 80s linear infinite; }
+.hinweisband__lauf span { display: inline-flex; align-items: center; white-space: nowrap; }
+.hinweisband__lauf span::after { content: ""; width: 6px; height: 6px; margin: 0 var(--space-6); border-radius: 50%; background: currentColor; }
+.hinweisband:hover .hinweisband__lauf, .hinweisband.ist-angehalten .hinweisband__lauf { animation-play-state: paused; }
+.hinweisband__knopf { flex: none; width: 44px; height: 100%; display: grid; place-items: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.hinweisband__knopf:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+.hinweisband__knopf svg { width: 10px; height: 10px; fill: currentColor; }
+@keyframes band-lauf { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hinweisband__lauf { width: auto; justify-content: center; animation: none; }
+  .hinweisband__lauf span { white-space: normal; text-align: center; }
+  .hinweisband__lauf span::after, .hinweisband__lauf span:not(:first-child), .hinweisband__knopf { display: none; }
+}
+
 /* ---------- Kopfzeile ---------- */
 .kopf { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--kopf-hoehe); color: var(--tinte); transition: background-color .4s var(--ease-ruhig), box-shadow .4s var(--ease-ruhig), height .4s var(--ease-ruhig), color .4s; }
 .kopf.ist-ueber-foto { color: var(--weiss); }
-.kopf.ist-gescrollt { background: color-mix(in srgb, var(--grund) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--linie); color: var(--tinte); height: 68px; }
-.kopf__innen { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+.kopf.ist-gescrollt { background: color-mix(in srgb, var(--grund) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--linie); color: var(--tinte); height: calc(68px + var(--band-hoehe)); }
+.kopf__innen { height: calc(100% - var(--band-hoehe)); display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
 .wortmarke { display: inline-flex; flex-direction: column; text-decoration: none; color: inherit; line-height: 1; }
 .wortmarke__klein { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; opacity: .85; }
 .wortmarke__gross { font-family: var(--font-serif), Georgia, serif; font-weight: 600; font-size: 24px; margin-top: 4px; letter-spacing: .01em; }
 .nav { display: flex; align-items: center; gap: var(--space-1); }
-.nav__punkt { position: relative; }
+.nav__punkt { position: relative; display: flex; align-items: center; }
 .nav__link { display: inline-flex; align-items: center; gap: 6px; padding: var(--space-2) var(--space-3); font-size: 16px; font-weight: 600; text-decoration: none; color: inherit; border-radius: var(--radius-md); background: none; border: 0; cursor: pointer; font-family: inherit; position: relative; }
 .nav__link::after { content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 4px; height: 2px; background: var(--hahnenfuss); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-ruhig); }
 .nav__link[aria-current="page"]::after, .nav__punkt.ist-aktiv > .nav__link::after { transform: scaleX(1); }
 .nav { position: relative; }
 .nav__marker { position: absolute; left: 0; top: 50%; height: 38px; margin-top: -19px; width: 0; border-radius: var(--radius-rund); background: color-mix(in srgb, currentColor 12%, transparent); pointer-events: none; z-index: -1; }
 .nav__link, .nav__punkt, .nav__cta { z-index: 0; }
+.nav__link--mit-menue { padding-right: 2px; }
+.nav__link--mit-menue::after { right: 2px; }
+.nav__schalter { display: grid; place-items: center; width: 28px; height: 38px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: var(--radius-md); }
 .nav__pfeil { width: 10px; height: 10px; transition: transform .3s var(--ease-ruhig); }
 .nav__punkt.ist-offen .nav__pfeil { transform: rotate(180deg); }
 .nav__menue { position: absolute; top: calc(100% + 8px); left: 0; min-width: 260px; background: var(--flaeche); color: var(--tinte); border-radius: var(--radius-md); box-shadow: var(--schatten-schwebend); padding: var(--space-2); list-style: none; margin: 0; visibility: hidden; opacity: 0; }
@@ -320,6 +342,7 @@ a.kennzahl:hover .kennzahl__pfeil { transform: translate(3px, -3px); }
 .news__bild { aspect-ratio: 3 / 2; background: var(--kalk); overflow: hidden; }
 .news__bild img { width: 100%; height: 100%; object-fit: cover; }
 .news__text { padding: var(--space-4) var(--space-5) var(--space-5); }
+.news__dokument { margin: var(--space-3) 0 0; }
 .leer { border: 1px dashed var(--linie-stark); border-radius: var(--radius-lg); padding: var(--space-7) var(--space-6); text-align: center; color: var(--tinte-gedaempft); background: color-mix(in srgb, var(--flaeche) 60%, transparent); }
 .leer h3 { margin-bottom: var(--space-2); }
 .leer p { margin: 0 auto; max-width: 520px; }

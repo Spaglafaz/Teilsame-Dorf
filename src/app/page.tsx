@@ -89,6 +89,7 @@ export default function Startseite() {
                   <div className="news__text">
                     <span className="etikett">{n.kategorie}</span> <time className="klein" dateTime={n.iso}>{n.datum}</time>
                     <h3>{n.titel}</h3>
+                    {n.dokument && <p className="news__dokument"><a className="link" href={pfad(n.dokument.href)} target="_blank" rel="noopener" aria-label={`${n.titel}: ${n.dokument.titel}`}>{n.dokument.titel}</a></p>}
                   </div>
                 </article>
               ))}

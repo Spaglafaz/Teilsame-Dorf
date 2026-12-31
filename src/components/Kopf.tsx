@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, BEWEGUNG_ERLAUBT } from "@/lib/gsap";
 import { getSmoother, introLaeuftNoch, nachIntro } from "@/lib/buehne";
 import { navigation, stammdaten } from "@/inhalte/daten";
+import Hinweisband from "./Hinweisband";
 
 function Pfeil() {
   return (
@@ -75,7 +76,7 @@ export default function Kopf() {
           gsap.to(marker, { x: r.left - n.left, width: r.width, autoAlpha: 1, duration: sichtbar ? 0.5 : 0, overwrite: "auto" });
           if (!sichtbar) gsap.fromTo(marker, { scale: 0.85 }, { scale: 1, duration: 0.4 });
         };
-        const ueber = (e: Event) => { const l = (e.target as Element).closest?.(".nav__link") as HTMLElement | null; if (l) hin(l); };
+        const ueber = (e: Event) => { const l = (e.target as Element).closest?.(".nav__punkt") as HTMLElement | null; if (l) hin(l); };
         const raus = () => gsap.to(marker, { autoAlpha: 0, duration: 0.3, overwrite: "auto" });
         nav.addEventListener("pointerover", ueber);
         nav.addEventListener("focusin", ueber);
@@ -149,6 +150,7 @@ export default function Kopf() {
   return (
     <>
     <header ref={kopf} className={`kopf${gescrollt ? " ist-gescrollt" : " ist-ueber-foto"}${menue ? " menue-offen" : ""}`}>
+      <Hinweisband />
       <div className="huelle kopf__innen">
         <Wortmarke />
         <nav className="nav" aria-label="Hauptnavigation">
@@ -158,12 +160,13 @@ export default function Kopf() {
               <div
                 key={p.titel}
                 className={`nav__punkt${offen === p.titel ? " ist-offen" : ""}${aktiv(p) ? " ist-aktiv" : ""}`}
-                onMouseEnter={() => setOffen(p.titel)}
-                onMouseLeave={() => setOffen(null)}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") setOffen(p.titel); }}
+                onPointerLeave={(e) => { if (e.pointerType === "mouse") setOffen(null); }}
                 onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOffen(null); }}
               >
-                <button className="nav__link" aria-expanded={offen === p.titel} onClick={() => setOffen(offen === p.titel ? null : p.titel)}>
-                  {p.titel} <Pfeil />
+                <Link className="nav__link nav__link--mit-menue" href={p.href} aria-current={pfad === p.href ? "page" : undefined}>{p.titel}</Link>
+                <button type="button" className="nav__schalter" aria-expanded={offen === p.titel} aria-label={`Untermenü ${p.titel}`} onClick={() => setOffen(offen === p.titel ? null : p.titel)}>
+                  <Pfeil />
                 </button>
                 <ul className="nav__menue" data-id={p.titel}>
                   {p.kinder.map((k) => (
