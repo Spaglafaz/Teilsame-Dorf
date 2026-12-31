@@ -22,6 +22,9 @@ export default function NewsSeite() {
                 {news.map((n) => (
                   <article key={n.titel} className="news" data-kat={n.kategorie} data-tilt="">
                     {n.bild && <div className="news__bild"><img src={pfad(n.bild)} alt="" loading="lazy" /></div>}
+                    {!n.bild && n.dokument?.vorschau && (
+                      <a className="news__bild news__bild--dokument" href={pfad(n.dokument.href)} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true"><img src={pfad(n.dokument.vorschau)} alt="" loading="lazy" /></a>
+                    )}
                     <div className="news__text">
                       <span className="etikett">{n.kategorie}</span> <time className="klein" dateTime={n.iso}>{n.datum}</time>
                       <h3>{n.titel}</h3>

@@ -34,6 +34,7 @@ export default function Kopf() {
   const tl = useRef<gsap.core.Timeline | null>(null);
   const [offen, setOffen] = useState<string | null>(null);
   const [menue, setMenue] = useState(false);
+  const schliessen = useRef<number | undefined>(undefined);
   const [gescrollt, setGescrollt] = useState(false);
   const gescrolltRef = useRef(false);
 
@@ -120,6 +121,8 @@ export default function Kopf() {
     else tl.current?.timeScale(1.6).reverse();
   }, [menue]);
 
+  useEffect(() => () => window.clearTimeout(schliessen.current), []);
+
   // Bei Seitenwechsel schliessen
   useEffect(() => {
     setMenue(false);
@@ -160,8 +163,8 @@ export default function Kopf() {
               <div
                 key={p.titel}
                 className={`nav__punkt${offen === p.titel ? " ist-offen" : ""}${aktiv(p) ? " ist-aktiv" : ""}`}
-                onPointerEnter={(e) => { if (e.pointerType === "mouse") setOffen(p.titel); }}
-                onPointerLeave={(e) => { if (e.pointerType === "mouse") setOffen(null); }}
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") { window.clearTimeout(schliessen.current); setOffen(p.titel); } }}
+                onPointerLeave={(e) => { if (e.pointerType === "mouse") { window.clearTimeout(schliessen.current); schliessen.current = window.setTimeout(() => setOffen(null), 250); } }}
                 onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOffen(null); }}
               >
                 <Link className="nav__link nav__link--mit-menue" href={p.href} aria-current={pfad === p.href ? "page" : undefined}>{p.titel}</Link>

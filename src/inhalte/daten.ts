@@ -69,8 +69,7 @@ export const bereiche: Bereich[] = [
     titel: "Gartenverwalter",
     kurz: "Verwaltet die Gartenflächen sowie die Bergheu- und Streueparzellen.",
     text: [
-      "Der Gartenverwalter der Teilsame Lungern-Dorf ist für die Verwaltung und Organisation der Gartenflächen sowie der Bergheu- und Streueparzellen zuständig.",
-      "Er ist verantwortlich für die Erhaltung und Verwaltung des Gartenlandes. Das Gartenland umfasst die Pflanzgärten, das Wiesland, das Industrie- und Gewerbeland, das Land in der Zone für Sport- und Freizeitanlagen sowie das Bauland.",
+      "Der Gartenverwalter ist verantwortlich für die Erhaltung und Verwaltung des Gartenlandes. Das Gartenland umfasst die Pflanzgärten, das Wiesland, das Industrie- und Gewerbeland, das Land in der Zone für Sport- und Freizeitanlagen sowie das Bauland.",
       "Er koordiniert die Verpachtung, überwacht die Nutzung und sorgt für eine nachhaltige Bewirtschaftung im Sinne der Gemeinschaft.",
     ],
     bild: "/bilder/alphang.jpg",
@@ -151,14 +150,14 @@ export const altpraesidenten: { von: string; bis: string; name: string }[] = [
 export const newsKategorien = ["Teilenrat", "Alpkommission", "Garten", "Forst Lungern AG", "Projekte", "Einungsgemeinde"] as const;
 
 /** Neueste Beiträge zuerst. Format: { datum: "12. Oktober 2026", iso: "2026-10-12", kategorie, titel, bild, text, dokument } */
-export const news: { datum: string; iso: string; kategorie: (typeof newsKategorien)[number]; titel: string; bild?: string; text: string; dokument?: { titel: string; href: string } }[] = [
+export const news: { datum: string; iso: string; kategorie: (typeof newsKategorien)[number]; titel: string; bild?: string; text: string; dokument?: { titel: string; href: string; vorschau?: string } }[] = [
   {
     datum: "23. Dezember 2026",
     iso: "2026-12-23",
     kategorie: "Garten",
     titel: "Pflanzgarten beim Ifang zu verpachten",
     text: "Die Teilsame Lungern-Dorf verpachtet einen Pflanzgarten beim Ifang. Interessierte melden sich beim Gartenverwalter.",
-    dokument: { titel: "Ausschreibung (PDF)", href: "/dokumente/ausschreibung-pflanzgarten-ifang.pdf" },
+    dokument: { titel: "Ausschreibung (PDF)", href: "/dokumente/ausschreibung-pflanzgarten-ifang.pdf", vorschau: "/bilder/ausschreibung-pflanzgarten-ifang.jpg" },
   },
 ];
 
